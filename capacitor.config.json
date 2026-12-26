@@ -1,0 +1,9 @@
+{
+  "appId": "com.smartlearn.ai",
+  "appName": "SmartLearn AI",
+  "webDir": "public",
+  "server": {
+    "url": "https://smartlearn-ai.vercel.app",
+    "cleartext": false
+  }
+}
