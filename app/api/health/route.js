@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { getDb } from "../../../configs/db.server";
+import { getDb, ensureDatabaseSchema } from "../../../configs/db.server";
 import { apiSuccess } from "../../../lib/api-response";
 
 export async function GET() {
@@ -19,6 +19,7 @@ export async function GET() {
   let dbOk = false;
   let dbError = null;
   try {
+    await ensureDatabaseSchema();
     const db = getDb();
     await db.execute(sql`SELECT 1`);
     dbOk = true;

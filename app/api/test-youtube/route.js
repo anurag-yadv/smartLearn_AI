@@ -22,7 +22,7 @@ export async function GET() {
         title: v.snippet?.title,
         thumbnail: v.snippet?.thumbnails?.default?.url
       })),
-      apiKeyExists: !!process.env.NEXT_PUBLIC_YOUTUBE_API_KEY
+      apiKeyExists: Boolean(process.env.YOUTUBE_API_KEY || process.env.NEXT_PUBLIC_YOUTUBE_API_KEY)
     });
     
   } catch (error) {
@@ -30,7 +30,7 @@ export async function GET() {
     return NextResponse.json({
       success: false,
       error: error.message,
-      apiKeyExists: !!process.env.NEXT_PUBLIC_YOUTUBE_API_KEY
+      apiKeyExists: Boolean(process.env.YOUTUBE_API_KEY || process.env.NEXT_PUBLIC_YOUTUBE_API_KEY)
     });
   }
 }

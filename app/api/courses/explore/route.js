@@ -1,10 +1,11 @@
-import { db } from "../../../../configs/db.server";
+import { db, ensureDatabaseSchema } from "../../../../configs/db.server";
 import { CourseList } from "../../../../configs/schema";
 import { desc, eq } from "drizzle-orm";
 import { apiError, apiSuccess } from "../../../../lib/api-response";
 
 export async function GET(req) {
   try {
+    await ensureDatabaseSchema();
     const { searchParams } = new URL(req.url);
     const pageIndex = Math.max(0, parseInt(searchParams.get("pageIndex") || "0", 10) || 0);
     const search = (searchParams.get("search") || "").trim().toLowerCase();

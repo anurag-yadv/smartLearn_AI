@@ -1,4 +1,4 @@
-import { db } from "../../../configs/db.server";
+import { db, ensureDatabaseSchema } from "../../../configs/db.server";
 import { CourseList, UserProgress } from "../../../configs/schema";
 import { eq, or, desc } from "drizzle-orm";
 import { requireAuthenticatedUser } from "../../../lib/auth";
@@ -6,6 +6,7 @@ import { apiError, apiSuccess } from "../../../lib/api-response";
 
 export async function GET(req) {
   try {
+    await ensureDatabaseSchema();
     const user = await requireAuthenticatedUser();
     const { searchParams } = new URL(req.url);
     const search = (searchParams.get("search") || "").trim().toLowerCase();

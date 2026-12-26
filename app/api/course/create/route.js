@@ -1,5 +1,5 @@
 import { v4 as uuidv4 } from "uuid";
-import { insertCourse } from "../../../../configs/db.server";
+import { insertCourse, ensureDatabaseSchema } from "../../../../configs/db.server";
 import { generateCourseLayout, safeParseJson } from "../../../../lib/groq";
 import { requireAuthenticatedUser } from "../../../../lib/auth";
 import { checkRateLimit } from "../../../../lib/rate-limit";
@@ -10,6 +10,7 @@ export const maxDuration = 60;
 
 export async function POST(req) {
   try {
+    await ensureDatabaseSchema();
     const user = await requireAuthenticatedUser();
     const rate = checkRateLimit(user.userId, "course-create", 10, 60_000);
     if (!rate.allowed) {

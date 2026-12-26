@@ -40,9 +40,9 @@ function Explore() {
       const response = await fetch(`/api/courses/explore?pageIndex=${pageIndex}`);
       if (!response.ok) throw new Error("Failed to fetch courses");
       const res = await response.json();
-      setCourseList(Array.isArray(res) ? res : res.courses || []);
-      // If fewer than expected results come back, there's no next page
-      setHasMore(res.length >= 6);
+      const list = Array.isArray(res) ? res : res.courses || [];
+      setCourseList(list);
+      setHasMore(typeof res.hasMore === "boolean" ? res.hasMore : list.length >= 6);
     } catch (err) {
       console.error("Error fetching courses:", err);
       setError(err.message || "Something went wrong");
