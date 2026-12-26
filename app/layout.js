@@ -1,11 +1,4 @@
-import {
-  ClerkProvider,
-  SignInButton,
-  SignUpButton,
-  SignedIn,
-  SignedOut,
-  UserButton,
-} from '@clerk/nextjs';
+import { ClerkProvider } from '@clerk/nextjs';
 import { dark } from '@clerk/themes';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';

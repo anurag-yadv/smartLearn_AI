@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react'
 import { Button } from '../../components/button'
 import Link from 'next/link'
 import Image from 'next/image'
-import { SignedIn, SignedOut, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs'
+import { Show, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs'
 
 function Header() {
   const [mounted, setMounted] = useState(false);
@@ -28,20 +28,20 @@ function Header() {
       <div className='flex gap-4 items-center'>
         {mounted && (
           <>
-            <SignedOut>
+            <Show when="signed-out">
               <SignInButton mode="modal">
                 <Button variant="ghost">Sign In</Button>
               </SignInButton>
               <SignUpButton mode="modal">
                 <Button>Sign Up</Button>
               </SignUpButton>
-            </SignedOut>
-            <SignedIn>
+            </Show>
+            <Show when="signed-in">
               <Link href="/dashboard">
                 <Button variant="ghost">Dashboard</Button>
               </Link>
               <UserButton afterSignOutUrl="/" />
-            </SignedIn>
+            </Show>
           </>
         )}
       </div>
